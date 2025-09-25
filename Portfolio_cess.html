@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Princess Z. Buce Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #2a1836; /* deep purple background */
+            --secondary-dark: #4b2354; /* rich purple accent */
+            --accent-blue: #e573c6; /* pink accent */
+            --accent-hover: #b97aff; /* purple accent on hover */
+            --text-light: #fff; /* white text for headers */
+            --card-bg: #3a2547; /* elegant dark card */
+            --card-bg-light: #fff0fa; /* light pink card for highlights */
+            --shadow: 0 8px 32px rgba(229, 115, 198, 0.18); /* soft pink shadow */
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            color: #222;
+            background: linear-gradient(135deg, var(--primary-dark) 60%, var(--secondary-dark) 100%);
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(90deg, var(--primary-dark), var(--secondary-dark));
+            padding: 12px 30px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -6px;
+            left: 0;
+            background-color: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
+        nav ul li a:hover::after, nav ul li a.active::after {
+            width: 100%;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--accent-hover);
+            transform: scale(1.05);
+            cursor: pointer;
+        }
+        nav ul li a:hover {
+            animation: smoothPop 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+        main {
+            padding-top: 60px;
+        }
+        section {
+            min-height: calc(100vh - 60px);
+            padding: 20px;
+            opacity: 1;
+            transform: none;
+            pointer-events: auto;
+            background-size: cover;
+            background-attachment: fixed;
+            position: static;
+            width: 100%;
+            z-index: 1;
+            transition: none;
+        }
+        section.active {
+            /* No longer needed, all sections are visible */
+        }
+        main {
+            position: relative;
+            min-height: calc(100vh - 60px);
+        }
+        /* Home Section */
+        #home {
+            background: url('https://princessbuce15-beep.github.io/portfolio_files/top-view-desk-stationery-with-bouquet-roses.jpg') no-repeat center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero {
+            max-width: 700px;
+            padding: 20px;
+            animation: blossomUp 0.8s ease-in-out;
+        }
+        .profile-pic {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-blue);
+            object-fit: cover;
+            margin: 0 auto 20px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .profile-pic:hover {
+            transform: scale(1.1) rotate(3deg);
+            box-shadow: 0 0 25px rgba(229, 115, 198, 0.5);
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0 0 12px;
+            color: #fff;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        .hero h2 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        /* About Me Section */
+        #about {
+            background: url('https://princessbuce15-beep.github.io/portfolio_files/v530batch2-nunoon-17-planners.jpg') no-repeat center/cover;
+        }
+        .about-header {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            color: #E75480;
+            margin: 0 0 20px;
+            animation: petalSlideLeft 0.6s ease-in-out;
+        }
+        .about-content {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            border: 1px solid #b97aff;
+            transition: transform 0.4s ease;
+        }
+        .about-content:hover {
+            transform: translateY(-5px);
+        }
+        .about-content p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            opacity: 0;
+            animation: blossomUp 0.5s ease-in-out forwards;
+        }
+        .about-content p:nth-child(1) { animation-delay: 0.1s; }
+        .about-content p:nth-child(2) { animation-delay: 0.2s; }
+        .about-content p:nth-child(3) { animation-delay: 0.3s; }
+        .about-content p:nth-child(4) { animation-delay: 0.4s; }
+        /* Skills Section */
+        #skills {
+            background: url('https://princessbuce15-beep.github.io/portfolio_files/desk-arrangement-with-pink-items.jpg') no-repeat center/cover;
+        }
+        .skills-header {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            color: #fff;
+            margin: 0 0 20px;
+            animation: gentleFade 0.6s ease-in-out;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .skill-category {
+            background: var(--card-bg-light);
+            padding: 15px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e573c6;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .skill-category:hover {
+            transform: translateY(-6px) rotate(2deg) scale(1.07);
+            box-shadow: 0 10px 20px rgba(229, 115, 198, 0.5); /* pink glow */
+            animation: shimmerPop 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+        .skill-category h3 {
+            font-size: 1.4rem;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .skill-category ul {
+            list-style: none;
+            padding: 0;
+        }
+        .skill-category li {
+            font-size: 0.9rem;
+            color: #b97aff;
+            text-align: center;
+            margin-bottom: 6px;
+            opacity: 0;
+            animation: blossomUp 0.5s ease-in-out forwards;
+        }
+        .skill-category li:nth-child(1) { animation-delay: 0.1s; }
+        .skill-category li:nth-child(2) { animation-delay: 0.2s; }
+        .skill-category li:nth-child(3) { animation-delay: 0.3s; }
+        .skill-category li:nth-child(4) { animation-delay: 0.4s; }
+        .skill-category li:nth-child(5) { animation-delay: 0.5s; }
+        /* Education Section */
+        #education {
+            background: url('https://princessbuce15-beep.github.io/portfolio_files/top-view-desk-concept-with-copy-space.jpg') no-repeat center/cover;
+        }
+        .education-header {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            color: #fff;
+            margin: 0 0 20px;
+            animation: petalSlideRight 0.6s ease-in-out;
+        }
+        .education-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .education-item {
+            background: var(--card-bg-light);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e573c6;
+            transition: transform 0.3s ease;
+        }
+        .education-item:hover {
+            transform: scale(1.07);
+            animation: shimmerPop 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+        .education-item h3 {
+            font-size: 1.4rem;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+        .education-item p {
+            font-size: 0.9rem;
+            color: #b97aff;
+            margin: 4px 0;
+            opacity: 0;
+            animation: blossomUp 0.5s ease-in-out forwards;
+        }
+        .education-item p:nth-child(2) { animation-delay: 0.1s; }
+        .education-item p:nth-child(3) { animation-delay: 0.2s; }
+        .education-item p:nth-child(4) { animation-delay: 0.3s; }
+        /* Experience Section */
+        #experience {
+            background: url('https://princessbuce15-beep.github.io/portfolio_files/front-view-back-school-concept-with-copy-space.jpg') no-repeat center/cover;
+        }
+        .experience-header {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            color: #fff;
+            margin: 0 0 20px;
+            animation: twirlDown 0.6s ease-in-out;
+        }
+        .experience-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .experience-item {
+            background: var(--card-bg-light);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e573c6;
+            transition: transform 0.3s ease;
+        }
+        .experience-item:hover {
+            transform: translateX(6px) scale(1.07);
+            animation: shimmerPop 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+        .experience-item h3 {
+            font-size: 1.4rem;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+        .experience-item p {
+            font-size: 0.9rem;
+            color: #b97aff;
+            margin: 4px 0;
+        }
+        .experience-item ul {
+            list-style: disc;
+            padding-left: 15px;
+            margin-top: 8px;
+        }
+        .experience-item li {
+            font-size: 0.9rem;
+            color: #b97aff;
+            margin-bottom: 6px;
+            opacity: 0;
+            animation: blossomUp 0.5s ease-in-out forwards;
+        }
+        .experience-item li:nth-child(1) { animation-delay: 0.1s; }
+        .experience-item li:nth-child(2) { animation-delay: 0.2s; }
+        .experience-item li:nth-child(3) { animation-delay: 0.3s; }
+        .experience-item li:nth-child(4) { animation-delay: 0.4s; }
+        /* Licensure Section */
+        #licensure {
+            background: url('https://jayv28.github.io/my-resume-site/professional.jpg') no-repeat center/cover;
+        }
+        .licensure-header {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            color: #fff;
+            margin: 0 0 20px;
+            animation: popIn 0.6s ease-in-out;
+        }
+        .licensure-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .licensure-item {
+            background: var(--card-bg-light);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e573c6;
+            transition: transform 0.3s ease;
+        }
+        .licensure-item:hover {
+            transform: rotate(1deg) scale(1.07);
+            animation: shimmerPop 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+        .licensure-item h3 {
+            font-size: 1.4rem;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+        .licensure-item p {
+            font-size: 0.9rem;
+            color: #b97aff;
+            opacity: 0;
+            animation: blossomUp 0.5s ease-in-out forwards;
+        }
+        /* Contact Section */
+        #contact {
+            background: url('https://images.unsplash.com/photo-1516321310768-61f3f5c320b6') no-repeat center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .contact-header {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 0 0 20px;
+            animation: popIn 0.6s ease-in-out;
+        }
+        .contact-content {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .contact-item {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+        .contact-item:hover {
+            transform: scale(1.07);
+            animation: shimmerPop 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+        .contact-item i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+            color: var(--accent-blue);
+        }
+        .contact-item a, .contact-item span {
+            color: #fff;
+            text-decoration: none;
+        }
+        .contact-item a:hover {
+            color: var(--accent-hover);
+        }
+        /* Animations */
+        /* Custom Animations (renamed and tweaked for uniqueness) */
+        @keyframes blossomUp {
+            from { opacity: 0; transform: translateY(25px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes petalSlideLeft {
+            from { opacity: 0; transform: translateX(-30px) scale(0.98); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes petalSlideRight {
+            from { opacity: 0; transform: translateX(30px) scale(0.98); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes gentleFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes twirlDown {
+            from { opacity: 0; transform: translateY(-30px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.85); }
+            60% { transform: scale(1.08); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes shimmerPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.09) rotate(1deg); }
+            100% { transform: scale(1.07); }
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header { padding: 10px 15px; }
+            nav ul { gap: 12px; }
+            main { padding-top: 50px; }
+                section {
+                    min-height: unset;
+                    padding: 15px;
+                }
+                #home {
+                    flex-direction: column;
+                    min-height: unset;
+                    padding: 15px;
+                }
+                #contact {
+                    flex-direction: column;
+                    min-height: unset;
+                    padding: 15px;
+                }
+            .hero h1 { font-size: 2rem; }
+            .hero h2 { font-size: 1.4rem; }
+            .hero p { font-size: 0.9rem; max-width: 90%; }
+            .profile-pic { width: 130px; height: 130px; }
+            .about-header, .skills-header, .education-header, .experience-header, .licensure-header, .contact-header {
+                font-size: 2.5rem;
+                font-weight: 800;
+                text-align: center;
+                color: #fff;
+                margin: 0 0 20px;
+                text-shadow: 0 2px 8px #b97aff;
+                animation: petalSlideLeft 0.6s ease-in-out;
+            }
+            .skill-category, .education-item, .experience-item, .licensure-item {
+                padding: 12px;
+                color: #222;
+            }
+            .skill-category h3, .education-item h3, .experience-item h3, .licensure-item h3 {
+                font-size: 1.3rem;
+                color: #fff;
+            }
+            .skill-category li, .education-item p, .experience-item p, .experience-item li, .licensure-item p {
+                font-size: 0.85rem;
+                color: #222;
+            }
+            .contact-item { font-size: 0.9rem; }
+        .pink-special {
+            color: var(--accent-blue) !important;
+            font-weight: bold;
+        }
+            .contact-item i { font-size: 1.2rem; }
+            .contact-content { max-width: 350px; }
+        }
+        @media (max-width: 480px) {
+            nav ul { flex-direction: column; gap: 8px; text-align: center; }
+            .hero h1 { font-size: 1.5rem; }
+            .hero h2 { font-size: 1.2rem; }
+            .profile-pic { width: 100px; height: 100px; }
+            .about-header, .skills-header, .education-header, .experience-header, .licensure-header, .contact-header {
+                font-size: 1.8rem;
+            }
+            .about-content, .skills-grid, .education-content, .experience-content, .licensure-content, .contact-content {
+                padding: 10px;
+            }
+            .skill-category, .education-item, .experience-item, .licensure-item {
+                padding: 10px;
+            }
+            .contact-content { max-width: 280px; }
+        
+  </style>
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#skills">Skills &amp; Expertise</a></li>
+                <li><a href="#education">Education And Professional License</a></li>
+                <li><a href="#experience">Work Experience</a></li>
+                
+                <li><a href="#contact">Let's Work Together!</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="active">
+            <div class="hero">
+                <img src="https://princessbuce15-beep.github.io/portfolio_files/34814cdd098d84ce0483e1892f0842ed.png" alt="Profile Picture" class="profile-pic">
+                <h1 style="color: purple; text-shadow: 0 0 3px pink, 0 0 6px pink, 0 0 9px pink;">PRINCESS ZABALLA BUCE,ECT</h1>
+                <h2 style="color: purple; text-shadow: 0 0 3px pink, 0 0 6px pink, 0 0 9px pink;">Technical Advisory & Dispatch Operation Specialist</h2>
+                <p style="color: purple;">Welcome to my portfolio. With expertise in Technical Advisory & Dispatch Operation, I deliver innovative projects tailored to industry needs. Explore my skills, experience, and achievements to see how I can contribute to your team.</p>
+
+            </div>
+        </section>
+        <section id="about">
+            <h1 class="about-header">About Me</h1>
+            <div class="about-content">
+                <p style="color: white;">I am Princess Buce, a licensed Electronics Technician with a degree in Electronics and Communications Engineering. I have developed a strong foundation in engineering principles and technical applications, which I continuously apply in my professional career.</p>
+                <p style="color: white;">I am currently working at FiberHome as a Dispatcher Team Leader, where I oversee scheduling, task assignments, and team coordination to ensure efficient service support. This role has enhanced my leadership, organizational, and communication skills while strengthening my ability to manage operations under pressure.</p>
+                <p style="color: white;">Previously, I worked as a Technical Advisory Designer at FiberHome Cebu, where I was involved in project implementation, technical documentation, and cross-team collaboration. This experience allowed me to refine my technical problem-solving abilities and attention to detail in handling project requirements.</p>
+                <p style="color: white;">I am committed to continuous professional growth and eager to contribute my knowledge and skills to a dynamic organization. With my background in engineering, leadership experience, and adaptability, I aim to make a meaningful contribution to achieving company goals while advancing my career.</p>
+            </div>
+        </section>
+        <section id="skills">
+            <h1 class="experience-header">Skills & Expertise</h1>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Technical Skills</h3>
+                    <ul>
+                         <li style="color: purple;">Electronics and Communications Engineering fundamentals</li>
+                         <li style="color: purple;">Licensed Electronics Technician (ECT) knowledge</li>
+                         <li style="color: purple;">Technical documentation and reporting</li>
+                         <li style="color: purple;">Project implementation and monitoring</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3 >Leadership & Coordination</h3>
+                    <ul>
+                        <li style="color: purple;">Team leadership and supervision</li>
+                        <li style="color: purple;">Task scheduling and delegation</li>
+                        <li style="color: purple;">Dispatcher operations management</li>
+                        <li style="color: purple;">Cross-team coordination</li>
+                        <li style="color: purple;">Workflow planning and execution</li>
+                        <li style="color: purple;">Decision-making under pressure</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Organizational & Professional Skills</h3>
+                    <ul>
+                        <li style="color: purple;">Strong attention to detail</li>
+                        <li style="color: purple;">Time management and prioritization</li>
+                        <li style="color: purple;">Adaptability in dynamic work environments</li>
+                        <li style="color: purple;">Communication and collaboration</li>
+                        <li style="color: purple;">Continuous learning and self-improvement</li>
+                        <li style="color: purple;">Goal-oriented and results-driven mindset</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section id="education">
+            <h1 class="about-header">Education and Professional License</h1>
+            <div class="education-content">
+                <div class="education-item">
+                    <h3>Electronics Technician (ECT)</h3>
+                    <p style="color: purple;">Passed Date: April 22, 2022</p>
+                </div>
+                  
+                <div class="education-item">
+                    <h3>College Diploma</h3>
+                    <p style="color: purple;">BS-Electronics & Communication Engineering</p>
+                    <p style="color: purple;">University of Northeastern Philippines</p>
+                    <p style="color: purple;">San Rogue, Iriga City</p>
+                    <p style="color: purple;">2018 - 2019</p>
+                </div>
+                <div class="education-item">
+                    <h3>College Diploma</h3>
+                    <p style="color: purple;">BS-Electronics & Communication Engineering</p>
+                    <p style="color: purple;">Camarines Sur Polytechnic Colleges</p>
+                    <p style="color: purple;">Nabua, Camarines Sur</p>
+                    <p style="color: purple;">2014 - 2016</p>
+                </div>
+                <div class="education-item">
+                    <h3>Highschool Diploma</h3>
+                    <p style="color: purple;">St. Bridget School</p>
+                    <p style="color: purple;">San Roque ,Buhi Camarines Sur</p>
+                    <p style="color: purple;">2007 - 2011</p>
+                </div>
+            </div>
+        </section>
+        <section id="experience">
+            <h1 class="experience-header">Work Experience</h1>
+            <div class="experience-content">
+                <div class="experience-item">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <h3>Team Leader (Dispatcher)</h3>
+                            <p style="color: purple;">Fiberhome Telecommunication Technologies Co., Ltd.</p>
+                            <p style="color: purple;">8W49+R5R, Sergio Osmeña Jr Blvd, Cebu City, 6000 Cebu</p>
+                            <p style="color: purple;">August 2025 - Present</p>
+                        </div>
+                        <img src="https://jayv28.github.io/my-resume-site/fiberhome.jpg" alt="Fiberhome Logo" style="width:80px; height:80px; object-fit:contain; border-radius:8px; margin-left:16px; box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+                    </div>
+                    <ul>
+                        <li style="color: purple;">Lead and supervise the dispatcher team to ensure smooth coordination of daily operations.</li>
+                        <li style="color: purple;">Manage scheduling, task assignments, and resource allocation to support project and service requirements.</li>
+                        <li style="color: purple;">Act as liaison between dispatchers, field engineers, and management to maintain efficient communication flow.</li>
+                        <li style="color: purple;">Monitor performance, prepare reports, and ensure compliance with company policies and service standards.</li>
+                        <li style="color: purple;">Provide guidance, training, and support to team members to enhance productivity and accuracy.</li>
+                    </ul>
+                </div>
+                <div class="experience-item">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <h3>Designer (Technical Advisory) / Project Coordinator</h3>
+                            <p style="color: purple;">Fiberhome Telecommunication Technologies Co., Ltd.</p>
+                            <p style="color: purple;">8W49+R5R, Sergio Osmeña Jr Blvd, Cebu City, 6000 Cebu</p>
+                            <p style="color: purple;">October 2021 - August 2025</p>
+                        </div>
+                        <img src="https://jayv28.github.io/my-resume-site/fiberhome.jpg" alt="SPTC Logo" style="width:80px; height:80px; object-fit:contain; border-radius:8px; margin-left:16px; box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+                    </div>
+                    <ul>
+                        <li style="color: purple;">Prepared and revised design using AutoCAD(2D & 3D) to align with the final project implementation, ensuring compliance with Fiberhome's techincal standards and client requirements.</li>
+                        <li style="color: purple;">Compiled and submitted necessary documentation, including As-Built Plan, PPGIS, PSGC, TA attachments, and Network COnfiguration.</li>
+                        <li style="color: purple;">Miantained accurate records of PON ports, including RITM and request numbers.</li>
+                        <li style="color: purple;">Consolidated and organized signed patch report forms for documentation and reference.</li>
+                    </ul>
+                </div>
+               
+            </div>
+        </section>
+
+        <section id="contact">
+            <h1 class="contact-header">Let's Work Together!</h1>
+            <div class="contact-content">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Little Flower Dormitel, La Guardia, Lahug, Cebu City</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:09391462903">09491701808</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:bancevicjay@gmail.com">princessbuce15@gmail.com</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Smooth scroll and scrollspy nav highlight
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('nav ul li a');
+            const sections = Array.from(document.querySelectorAll('main section'));
+            // Smooth scroll on click
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href').replace('#', '');
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 55,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Scrollspy effect
+            function activateNav(sectionId) {
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === '#' + sectionId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+
+            // Use IntersectionObserver for best performance
+            const observerOptions = {
+                root: null,
+                rootMargin: '-60px 0px 0px 0px', // account for header
+                threshold: 0.5 // 50% of section visible
+            };
+            let currentActive = 'home';
+            const observer = new window.IntersectionObserver((entries) => {
+                let visibleSections = entries.filter(entry => entry.isIntersecting);
+                if (visibleSections.length > 0) {
+                    // Pick the section closest to the top
+                    visibleSections.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+                    const id = visibleSections[0].target.id;
+                    if (id !== currentActive) {
+                        activateNav(id);
+                        currentActive = id;
+                    }
+                }
+            }, observerOptions);
+            sections.forEach(section => observer.observe(section));
+
+            // On load, highlight home
+            activateNav('home');
+        });
+    </script>
+</body>
+
+</html>
+
+
